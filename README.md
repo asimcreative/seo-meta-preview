@@ -19,7 +19,7 @@ Nothing you type leaves the page. There is no server, no analytics and no cookie
 - **X (Twitter) card**: `summary_large_image` when there is an image, `summary` when there is not.
 - **WhatsApp link preview** in a chat bubble.
 - **Character and pixel counters** for the title and description, with good and warning ranges.
-- **Checks** in plain English: missing title or description, relative image URLs, `http` instead of `https`, missing alt text, invalid X handles.
+- **Checks** in plain English: missing title or description, relative image URLs, `http` instead of `https`, missing alt text, invalid X handles, and a page URL that uses a `javascript:` or `data:` scheme (matched case-insensitively, ignoring leading spaces and control characters and any tabs or new lines, as browsers do). Such a URL is left out of the canonical link and `og:url`.
 - **Image size report**: dimensions, aspect ratio and a note when the image is small or will be cropped.
 - **Copy-ready `<head>` snippet** with `<title>`, meta description, canonical link, Open Graph (`og:title`, `og:description`, `og:url`, `og:image`, `og:image:alt`, `og:type`, `og:site_name`) and X card tags. Every value is HTML-escaped and empty fields are left out.
 - **Shareable link**: everything you type is kept in the URL hash, so the link restores the same state. A picked image file is not included.
