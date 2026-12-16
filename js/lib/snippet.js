@@ -1,5 +1,5 @@
 import { escapeAttr, escapeText, normalizeSpace } from './escape.js';
-import { isAbsoluteHttpUrl, parseUrl } from './url.js';
+import { isAbsoluteHttpUrl, parseUrl, unsafeScheme } from './url.js';
 
 /**
  * @typedef {object} MetaState
@@ -43,7 +43,9 @@ export function buildSnippet(state, { localImageName = '' } = {}) {
   const title = normalizeSpace(state.title);
   const description = normalizeSpace(state.description);
   const urlInfo = parseUrl(state.url);
-  const url = urlInfo.valid ? urlInfo.href : normalizeSpace(state.url);
+  const blockedScheme = unsafeScheme(state.url);
+  // A javascript: or data: address is never written into the tags.
+  const url = blockedScheme ? '' : urlInfo.valid ? urlInfo.href : normalizeSpace(state.url);
   const image = normalizeSpace(state.image);
   const imageAlt = normalizeSpace(state.imageAlt);
   const siteName = normalizeSpace(state.siteName);
@@ -60,6 +62,7 @@ export function buildSnippet(state, { localImageName = '' } = {}) {
   if (title) lines.push(`<title>${escapeText(title)}</title>`);
   if (description) meta('description', description);
   if (url) lines.push(`<link rel="canonical" href="${escapeAttr(url)}">`);
+  if (blockedScheme) lines.push(`<!-- Canonical link and og:url left out: a ${blockedScheme} URL is not a page address. -->`);
 
   lines.push('', '<!-- Open Graph -->');
   og('og:type', type);
@@ -118,6 +121,7 @@ export function auditMeta(state, { hasLocalImage = false } = {}) {
   /** @type {Issue[]} */
   const issues = [];
   const urlInfo = parseUrl(state.url);
+  const blockedScheme = unsafeScheme(state.url);
   const image = normalizeSpace(state.image);
 
   if (!normalizeSpace(state.title)) {
@@ -132,7 +136,13 @@ export function auditMeta(state, { hasLocalImage = false } = {}) {
     });
   }
 
-  if (urlInfo.empty) {
+  if (blockedScheme) {
+    issues.push({
+      level: 'error',
+      field: 'url',
+      message: `The URL uses the ${blockedScheme} scheme, which is not a page address and is unsafe in a canonical link or og:url. It is left out of the tags; use the page's https:// address.`,
+    });
+  } else if (urlInfo.empty) {
     issues.push({ level: 'warning', field: 'url', message: 'Add the page URL for the canonical link and og:url.' });
   } else if (!urlInfo.valid) {
     issues.push({ level: 'error', field: 'url', message: 'The URL is not a valid http or https address.' });

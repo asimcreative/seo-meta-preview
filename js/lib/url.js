@@ -102,3 +102,25 @@ export function isAbsoluteHttpUrl(input) {
     return false;
   }
 }
+
+/** Schemes that run code or embed a document instead of pointing at a page. */
+const UNSAFE_SCHEMES = /^(javascript|data):/i;
+
+/**
+ * Returns "javascript:" or "data:" when a value would be read by a browser
+ * as a URL with that scheme, otherwise "". Browsers drop leading control
+ * characters and spaces and ignore tabs and new lines anywhere in a URL, so
+ * "  JavaScript:...", "\u0001javascript:..." and "java\tscript:..." all
+ * count. Leading Unicode spaces are dropped too, because the snippet trims
+ * them before writing the value out.
+ *
+ * @param {unknown} input
+ * @returns {'' | 'javascript:' | 'data:'}
+ */
+export function unsafeScheme(input) {
+  const text = String(input ?? '')
+    .replace(/^[\u0000- \s]+/, '')
+    .replace(/[\t\n\r]/g, '');
+  const match = UNSAFE_SCHEMES.exec(text);
+  return match ? /** @type {'javascript:' | 'data:'} */ (`${match[1].toLowerCase()}:`) : '';
+}
