@@ -1,7 +1,7 @@
 import { normalizeSpace } from './lib/escape.js';
 import { highlightHtml } from './lib/highlight.js';
 import { buildSnippet } from './lib/snippet.js';
-import { emptyState } from './lib/state.js';
+import { decodeState, emptyState, encodeState, hasState } from './lib/state.js';
 import { breadcrumb, isAbsoluteHttpUrl, parseUrl } from './lib/url.js';
 import { copyText, debounce, showToast } from './ui/dom.js';
 import { readForm, renderIssues, updateMeter, writeForm } from './ui/editor.js';
@@ -73,6 +73,19 @@ function previewModel(state) {
   };
 }
 
+/**
+ * Mirrors the form into the URL hash without adding history entries.
+ *
+ * @param {import('./lib/snippet.js').MetaState} state
+ */
+function writeHash(state) {
+  const encoded = encodeState(state);
+  const target = encoded ? `#${encoded}` : location.pathname + location.search;
+  if (`#${encoded}` !== location.hash) history.replaceState(null, '', target);
+}
+
+const scheduleHash = debounce(writeHash, 400);
+
 function update() {
   const state = readForm(form);
   const titleSummary = updateMeter(titleMeter, 'title', state.title);
@@ -89,6 +102,8 @@ function update() {
   snippet = buildSnippet(state, { localImageName: localImage && !state.image.trim() ? localImage.name : '' });
   // highlightHtml escapes every character of the snippet before wrapping it.
   snippetCode.innerHTML = highlightHtml(snippet);
+
+  scheduleHash(state);
 
   const active = document.activeElement?.id;
   if (active === 'f-title') announce(titleSummary);
@@ -121,5 +136,35 @@ document.getElementById('clear-all')?.addEventListener('click', () => {
   update();
   document.getElementById('f-title')?.focus();
 });
+
+document.getElementById('copy-share')?.addEventListener('click', async () => {
+  const state = readForm(form);
+
+  if (!encodeState(state)) {
+    showToast('Type something first, then share it.', 'bad');
+    return;
+  }
+
+  scheduleHash.flush(state);
+  const ok = await copyText(location.href);
+  showToast(ok ? 'Copied the share link' : 'Copy failed. Copy the address bar instead.', ok ? 'ok' : 'bad');
+});
+
+// A pasted link opened in the same tab only changes the hash.
+window.addEventListener('hashchange', () => {
+  if (!hasState(location.hash)) return;
+  writeForm(form, decodeState(location.hash));
+  update();
+});
+
+// The skip link would replace the hash (and the shared state) with #editor.
+document.querySelector('.skip-link')?.addEventListener('click', (event) => {
+  event.preventDefault();
+  document.getElementById('editor')?.focus();
+});
+
+if (hasState(location.hash)) {
+  writeForm(form, decodeState(location.hash));
+}
 
 update();
