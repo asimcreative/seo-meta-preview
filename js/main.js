@@ -1,6 +1,9 @@
+import { normalizeSpace } from './lib/escape.js';
 import { emptyState } from './lib/state.js';
+import { breadcrumb, parseUrl } from './lib/url.js';
 import { debounce } from './ui/dom.js';
 import { readForm, renderIssues, updateMeter, writeForm } from './ui/editor.js';
+import { createPreviews } from './ui/previews.js';
 import { initTheme } from './ui/theme.js';
 
 initTheme(/** @type {HTMLButtonElement | null} */ (document.getElementById('theme-toggle')));
@@ -10,6 +13,7 @@ const titleMeter = /** @type {HTMLElement} */ (document.getElementById('title-me
 const descriptionMeter = /** @type {HTMLElement} */ (document.getElementById('description-meter'));
 const issues = /** @type {HTMLElement} */ (document.getElementById('issues'));
 const announcer = /** @type {HTMLElement} */ (document.getElementById('announcer'));
+const updatePreviews = createPreviews(/** @type {HTMLElement} */ (document.getElementById('preview-grid')));
 
 const EXAMPLE = {
   ...emptyState(),
@@ -26,11 +30,31 @@ const announce = debounce((/** @type {string} */ message) => {
   announcer.textContent = message;
 }, 900);
 
+/**
+ * @param {import('./lib/snippet.js').MetaState} state
+ * @returns {import('./ui/previews.js').PreviewModel}
+ */
+function previewModel(state) {
+  const url = parseUrl(state.url);
+
+  return {
+    title: normalizeSpace(state.title),
+    description: normalizeSpace(state.description),
+    siteName: normalizeSpace(state.siteName),
+    host: url.valid ? url.host : '',
+    href: url.valid ? url.href : '',
+    breadcrumb: url.valid ? breadcrumb(url) : '',
+    imageSrc: null,
+    imageAlt: normalizeSpace(state.imageAlt),
+  };
+}
+
 function update() {
   const state = readForm(form);
   const titleSummary = updateMeter(titleMeter, 'title', state.title);
   const descriptionSummary = updateMeter(descriptionMeter, 'description', state.description);
   renderIssues(issues, state, false);
+  updatePreviews(previewModel(state));
 
   const active = document.activeElement?.id;
   if (active === 'f-title') announce(titleSummary);
@@ -39,6 +63,7 @@ function update() {
 
 form.addEventListener('input', update);
 form.addEventListener('change', update);
+window.addEventListener('resize', debounce(update, 150));
 
 document.getElementById('load-example')?.addEventListener('click', () => {
   writeForm(form, EXAMPLE);

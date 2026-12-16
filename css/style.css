@@ -765,14 +765,18 @@ fieldset {
 
 /* ---------- Workspace ---------- */
 
+.wrap {
+  max-width: 1240px;
+}
+
 .workspace {
   display: grid;
-  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
   gap: 20px;
   align-items: start;
 }
 
-@media (max-width: 1020px) {
+@media (max-width: 1100px) {
   .workspace {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1065,4 +1069,236 @@ fieldset {
   margin-top: 6px;
   color: var(--text-muted);
   font-size: 0.9rem;
+}
+
+/* ---------- Previews ---------- */
+
+:root {
+  --g-bg: #1f1f1f;
+  --g-title: #99c3ff;
+  --g-text: #bfbfbf;
+  --g-name: #dadce0;
+  --g-url: #bdc1c6;
+  --g-fav: #3c4043;
+  --card-bg: #242526;
+  --card-border: #3e4042;
+  --card-meta: #b0b3b8;
+  --card-title: #e4e6eb;
+  --x-bg: #000000;
+  --x-border: #2f3336;
+  --x-text: #e7e9ea;
+  --x-meta: #71767b;
+  --wa-bg: #0b141a;
+  --wa-bubble: #005c4b;
+  --wa-inner: #025144;
+  --wa-text: #e9edef;
+  --wa-meta: rgba(233, 237, 239, 0.6);
+  --wa-link: #53bdeb;
+  --ph: #2a2f2e;
+}
+
+:root[data-theme="light"] {
+  --g-bg: #ffffff;
+  --g-title: #1a0dab;
+  --g-text: #4d5156;
+  --g-name: #202124;
+  --g-url: #4d5156;
+  --g-fav: #f1f3f4;
+  --card-bg: #f0f2f5;
+  --card-border: #dadde1;
+  --card-meta: #65676b;
+  --card-title: #050505;
+  --x-bg: #ffffff;
+  --x-border: #cfd9de;
+  --x-text: #0f1419;
+  --x-meta: #536471;
+  --wa-bg: #efeae2;
+  --wa-bubble: #d9fdd3;
+  --wa-inner: #d1f4cc;
+  --wa-text: #111b21;
+  --wa-meta: rgba(17, 27, 33, 0.55);
+  --wa-link: #027eb5;
+  --ph: #e4e8e7;
+}
+
+.preview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 760px) {
+  .preview-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.preview {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+  box-shadow: var(--shadow);
+}
+
+.preview-wide {
+  grid-column: 1 / -1;
+}
+
+.preview-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.preview-label strong {
+  color: var(--text);
+  font-size: 0.85rem;
+}
+
+.preview-flag {
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--warn) 16%, transparent);
+  color: var(--warn);
+  font-size: 0.72rem;
+  font-weight: 650;
+}
+
+.is-placeholder {
+  opacity: 0.45;
+  font-style: italic;
+}
+
+/* Google */
+
+.g-body {
+  padding: 20px;
+  background: var(--g-bg);
+  font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+}
+
+.g-result {
+  max-width: 600px;
+}
+
+.g-site {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.g-favicon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--g-fav);
+  color: var(--g-name);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.g-site-text {
+  display: grid;
+  min-width: 0;
+}
+
+.g-name {
+  overflow: hidden;
+  color: var(--g-name);
+  font-size: 14px;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.g-url-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.g-url {
+  overflow: hidden;
+  color: var(--g-url);
+  font-size: 12px;
+  line-height: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.g-dots {
+  width: 14px;
+  height: 14px;
+  color: var(--g-url);
+  stroke-width: 3;
+}
+
+.g-title {
+  margin: 0 0 4px;
+  color: var(--g-title);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.g-desc {
+  color: var(--g-text);
+  font-size: 14px;
+  line-height: 22px;
+  overflow-wrap: anywhere;
+}
+
+.preview-google-mobile .g-body {
+  display: flex;
+  justify-content: center;
+}
+
+.g-card {
+  width: 100%;
+  max-width: 342px;
+  padding: 14px 16px 16px;
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+}
+
+.g-card .g-title {
+  font-size: 18px;
+  line-height: 24px;
+  white-space: normal;
+}
+
+@media (max-width: 520px) {
+  .g-body {
+    padding: 16px 12px;
+  }
+}
+
+.g-card .line {
+  display: block;
+  white-space: nowrap;
+}
+
+/* The desktop result keeps its real width; narrow screens scroll it. */
+.preview-wide.preview-google .g-body {
+  overflow-x: auto;
+}
+
+.preview-wide.preview-google .g-result {
+  width: 600px;
 }
