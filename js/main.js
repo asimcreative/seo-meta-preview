@@ -1,7 +1,9 @@
 import { normalizeSpace } from './lib/escape.js';
+import { highlightHtml } from './lib/highlight.js';
+import { buildSnippet } from './lib/snippet.js';
 import { emptyState } from './lib/state.js';
 import { breadcrumb, isAbsoluteHttpUrl, parseUrl } from './lib/url.js';
-import { debounce } from './ui/dom.js';
+import { copyText, debounce, showToast } from './ui/dom.js';
 import { readForm, renderIssues, updateMeter, writeForm } from './ui/editor.js';
 import { bindFilePicker, createImageInfo } from './ui/image.js';
 import { createPreviews } from './ui/previews.js';
@@ -15,10 +17,14 @@ const descriptionMeter = /** @type {HTMLElement} */ (document.getElementById('de
 const issues = /** @type {HTMLElement} */ (document.getElementById('issues'));
 const announcer = /** @type {HTMLElement} */ (document.getElementById('announcer'));
 const updatePreviews = createPreviews(/** @type {HTMLElement} */ (document.getElementById('preview-grid')));
+const snippetCode = /** @type {HTMLElement} */ (document.querySelector('#snippet code'));
 const fileInput = /** @type {HTMLInputElement} */ (document.getElementById('f-file'));
 
 /** @type {import('./ui/image.js').LocalImage | null} */
 let localImage = null;
+
+/** The latest snippet, for the copy button. */
+let snippet = '';
 
 const updateImageInfo = createImageInfo(/** @type {HTMLElement} */ (document.getElementById('image-info')), {
   onRemove: () => {
@@ -80,6 +86,10 @@ function update() {
   const source = isLocal ? `From your device: ${localImage?.name}` : parseUrl(state.image).host || state.image;
   updateImageInfo(model.imageSrc, source, isLocal);
 
+  snippet = buildSnippet(state, { localImageName: localImage && !state.image.trim() ? localImage.name : '' });
+  // highlightHtml escapes every character of the snippet before wrapping it.
+  snippetCode.innerHTML = highlightHtml(snippet);
+
   const active = document.activeElement?.id;
   if (active === 'f-title') announce(titleSummary);
   if (active === 'f-description') announce(descriptionSummary);
@@ -92,6 +102,11 @@ window.addEventListener('resize', debounce(update, 150));
 document.getElementById('load-example')?.addEventListener('click', () => {
   writeForm(form, EXAMPLE);
   update();
+});
+
+document.getElementById('copy-snippet')?.addEventListener('click', async () => {
+  const ok = await copyText(snippet);
+  showToast(ok ? 'Copied the tags' : 'Copy failed. Select the code and copy it manually.', ok ? 'ok' : 'bad');
 });
 
 bindFilePicker(fileInput, (image) => {
