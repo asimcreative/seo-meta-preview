@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SEO &amp; Social Preview: Google, Facebook, LinkedIn, X and WhatsApp link previews</title>
+  <meta name="description" content="Paste a title, description, URL and image to preview your page in Google results and on Facebook, LinkedIn, X and WhatsApp, then copy the meta tags. Runs entirely in your browser.">
+  <meta name="author" content="Muhammad Asim Saleem">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#030807" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://asimcreative.github.io/seo-meta-preview/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Apply the saved or system theme before first paint to avoid a flash.
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem('smp-theme'); } catch (e) {}
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" hidden>
+    <symbol id="i-logo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M7 13h6M7 16.5h10"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11.5" height="11.5" rx="2.5"/><path d="M5.5 15H5a1.5 1.5 0 0 1-1.5-1.5V5A1.5 1.5 0 0 1 5 3.5h8.5A1.5 1.5 0 0 1 15 5v.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6.5 9.5 17 4 11.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M17.5 6.5l-11 11M6.5 6.5l11 11"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 2.5 20h19L12 3.5Z"/><path d="M12 10v4.5M12 17.5h.01"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5h.01"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 13.4A8.5 8.5 0 1 1 10.6 3.5a6.6 6.6 0 0 0 9.9 9.9Z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-9 8.5"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15.5V4M7 8.5l5-5 5 5M5 20h14"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M3 3l18 18M8.5 16.4a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 5.2-2.7M19 12.9a10 10 0 0 0-2.4-1.7M2 9.4a15 15 0 0 1 4.3-2.8M22 9.4A15 15 0 0 0 11 5.6M12 20h.01"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12.5a1.5 1.5 0 0 0 1.5 1.5h7a1.5 1.5 0 0 0 1.5-1.5L18 7M9 7V4.5h6V7"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-dots" viewBox="0 0 24 24"><path d="M12 6h.01M12 12h.01M12 18h.01"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#editor">Skip to the editor</a>
+
+  <noscript>
+    <div class="noscript-banner">This tool needs JavaScript. Everything runs locally in your browser; nothing is sent anywhere.</div>
+  </noscript>
+
+  <div class="file-banner" id="file-banner" hidden>
+    This page uses JavaScript modules, which browsers do not load from <code>file://</code>.
+    Run <code>npx serve .</code> in this folder and open the address it prints.
+  </div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="SEO and Social Preview, home">
+        <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-logo"/></svg></span>
+        <span class="brand-name">SEO &amp; Social Preview <span>by Asim Saleem</span></span>
+      </a>
+      <div class="header-actions">
+        <a class="icon-btn" href="https://github.com/asimcreative/seo-meta-preview" aria-label="Source code on GitHub">
+          <svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>
+        </a>
+        <button class="icon-btn theme-toggle" type="button" id="theme-toggle" aria-label="Switch to light theme">
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> SEO &amp; Social Preview</p>
+      <h1 id="hero-title">See your link <span class="accent">before the world does</span></h1>
+      <p class="lede">
+        Type a title, description, URL and image to preview your page in Google results and on Facebook,
+        LinkedIn, X and WhatsApp. Then copy the matching <code>&lt;head&gt;</code> tags.
+      </p>
+      <ul class="chips" aria-label="Highlights">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> No data leaves your browser</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-wifi-off"/></svg> Works offline</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg> Shareable link</li>
+      </ul>
+    </section>
+
+    <div class="wrap workspace">
+      <section class="panel editor" id="editor" aria-labelledby="editor-title" tabindex="-1">
+        <div class="panel-title">
+          <h2 id="editor-title">Your page</h2>
+          <div class="row">
+            <button class="btn btn-ghost btn-sm" type="button" id="load-example"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>Example</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="clear-all"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>Clear</button>
+          </div>
+        </div>
+
+        <form id="meta-form" novalidate autocomplete="off">
+          <div class="field">
+            <label for="f-title">Title</label>
+            <input class="input" id="f-title" name="title" type="text" maxlength="300" placeholder="Karachi Biryani House | Order Online in Minutes" aria-describedby="title-meter-text">
+            <div class="meter" id="title-meter" data-kind="title">
+              <div class="meter-bar" aria-hidden="true"><span></span></div>
+              <p class="meter-stats"><span data-stat="chars">0 characters</span><span data-stat="pixels">~0 px</span></p>
+              <p class="meter-text" id="title-meter-text">Guideline: 50 to 60 characters, about 580 px wide.</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f-description">Meta description</label>
+            <textarea class="textarea" id="f-description" name="description" rows="3" maxlength="1000" placeholder="Fresh dum biryani and karahi, delivered hot across Karachi. Order online, pay on delivery, and get your food in 45 minutes or less." aria-describedby="description-meter-text"></textarea>
+            <div class="meter" id="description-meter" data-kind="description">
+              <div class="meter-bar" aria-hidden="true"><span></span></div>
+              <p class="meter-stats"><span data-stat="chars">0 characters</span><span data-stat="pixels">~0 px</span></p>
+              <p class="meter-text" id="description-meter-text">Guideline: 150 to 160 characters, about 920 px wide.</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f-url">Page URL</label>
+            <input class="input mono" id="f-url" name="url" type="url" inputmode="url" maxlength="2000" spellcheck="false" placeholder="https://www.example.com/menu">
+          </div>
+
+          <div class="field">
+            <label for="f-image">Image URL</label>
+            <input class="input mono" id="f-image" name="image" type="url" inputmode="url" maxlength="2000" spellcheck="false" placeholder="https://www.example.com/og-image.jpg" aria-describedby="image-hint">
+            <div class="image-picker">
+              <label class="btn btn-ghost btn-sm file-btn">
+                <svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg>
+                <span>Or use an image from your device</span>
+                <input type="file" id="f-file" accept="image/*" class="sr-only">
+              </label>
+            </div>
+            <p class="hint" id="image-hint">A picked file is only read by your browser to draw the previews. It is never uploaded and is not part of the share link.</p>
+            <div class="image-info" id="image-info" hidden></div>
+          </div>
+
+          <div class="field">
+            <label for="f-alt">Image alt text <span class="optional">(optional)</span></label>
+            <input class="input" id="f-alt" name="imageAlt" type="text" maxlength="420" placeholder="A plate of chicken biryani with raita">
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="f-site">Site name <span class="optional">(optional)</span></label>
+              <input class="input" id="f-site" name="siteName" type="text" maxlength="120" placeholder="Karachi Biryani House">
+            </div>
+            <div class="field">
+              <label for="f-type">Page type</label>
+              <select class="select" id="f-type" name="type">
+                <option value="website">website</option>
+                <option value="article">article</option>
+                <option value="product">product</option>
+                <option value="profile">profile</option>
+                <option value="book">book</option>
+                <option value="video.other">video.other</option>
+                <option value="music.song">music.song</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f-twitter">X (Twitter) handle <span class="optional">(optional)</span></label>
+            <input class="input mono" id="f-twitter" name="twitterSite" type="text" maxlength="60" spellcheck="false" placeholder="@yourbrand">
+          </div>
+        </form>
+
+        <div class="checks" aria-labelledby="checks-title">
+          <h3 id="checks-title">Checks</h3>
+          <ul class="issues" id="issues"></ul>
+        </div>
+
+        <div class="share">
+          <button class="btn btn-primary" type="button" id="copy-share"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>Copy share link</button>
+          <p class="hint">The link holds everything you typed in its <code>#</code> part, so opening it restores this page. A picked image file is not included.</p>
+        </div>
+      </section>
+
+      <section class="previews" aria-labelledby="previews-title">
+        <div class="previews-head">
+          <h2 id="previews-title">Previews</h2>
+          <p>Approximations of each platform's current layout, drawn from what you typed. Nothing is fetched except the image URL you enter, which your browser loads to show it. Truncation is estimated from text width measured with your browser's fonts.</p>
+        </div>
+        <div class="preview-grid" id="preview-grid"></div>
+      </section>
+    </div>
+
+    <section class="wrap snippet-section" aria-labelledby="snippet-title">
+      <div class="panel">
+        <div class="panel-title">
+          <div>
+            <h2 id="snippet-title">Your <code>&lt;head&gt;</code> tags</h2>
+            <p class="panel-sub">Paste these inside the <code>&lt;head&gt;</code> of the page. Values are HTML-escaped and empty fields are left out.</p>
+          </div>
+          <button class="btn btn-primary" type="button" id="copy-snippet"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy tags</button>
+        </div>
+        <pre class="code" id="snippet" tabindex="0" aria-label="Head tags to copy"><code></code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="privacy">
+        <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>
+        <span>Everything runs in your browser. No data leaves this page, nothing is stored on a server and there is no tracking.</span>
+      </p>
+      <p>
+        Built by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>
+        &middot; <a href="https://github.com/asimcreative/seo-meta-preview">Source on GitHub</a>
+      </p>
+    </div>
+    <div class="wrap">
+      <p class="disclaimer">Not affiliated with Google, Meta, LinkedIn, X or WhatsApp. Product names are used only to describe the previews.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <p class="sr-only" id="announcer" aria-live="polite" aria-atomic="true"></p>
+
+  <script>
+    if (location.protocol === 'file:') {
+      document.getElementById('file-banner').hidden = false;
+    }
+  </script>
+</body>
+</html>
