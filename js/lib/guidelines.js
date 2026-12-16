@@ -73,3 +73,39 @@ export function rate(kind, chars, pixels) {
 
   return { chars: charLevel, pixels: pixelLevel, tone, message };
 }
+
+/** Commonly recommended share image size (1.91:1). */
+export const IMAGE_GUIDELINE = Object.freeze({ width: 1200, height: 630, minWidth: 600, minHeight: 315, ratio: 1.91 });
+
+/**
+ * Describes an image's size against the share image guideline.
+ *
+ * @param {number} width   Natural width in pixels
+ * @param {number} height  Natural height in pixels
+ * @returns {{ ratio: number, label: string, notes: string[], tone: 'good' | 'warn' }}
+ */
+export function assessImage(width, height) {
+  const g = IMAGE_GUIDELINE;
+
+  if (!(width > 0 && height > 0)) {
+    return { ratio: 0, label: 'Unknown size', notes: [], tone: 'warn' };
+  }
+
+  const ratio = width / height;
+  const notes = [];
+
+  if (width < g.minWidth || height < g.minHeight) {
+    notes.push(`Smaller than ${g.minWidth} × ${g.minHeight} px, so some platforms show it as a small thumbnail.`);
+  }
+
+  if (Math.abs(ratio - g.ratio) > 0.1) {
+    notes.push(`Not ${g.ratio}:1, so link cards will crop it. ${g.width} × ${g.height} px avoids cropping.`);
+  }
+
+  return {
+    ratio,
+    label: `${width} × ${height} px, ${ratio.toFixed(2)}:1`,
+    notes,
+    tone: notes.length ? 'warn' : 'good',
+  };
+}

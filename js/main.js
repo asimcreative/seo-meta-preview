@@ -3,6 +3,7 @@ import { emptyState } from './lib/state.js';
 import { breadcrumb, isAbsoluteHttpUrl, parseUrl } from './lib/url.js';
 import { debounce } from './ui/dom.js';
 import { readForm, renderIssues, updateMeter, writeForm } from './ui/editor.js';
+import { bindFilePicker, createImageInfo } from './ui/image.js';
 import { createPreviews } from './ui/previews.js';
 import { initTheme } from './ui/theme.js';
 
@@ -14,6 +15,19 @@ const descriptionMeter = /** @type {HTMLElement} */ (document.getElementById('de
 const issues = /** @type {HTMLElement} */ (document.getElementById('issues'));
 const announcer = /** @type {HTMLElement} */ (document.getElementById('announcer'));
 const updatePreviews = createPreviews(/** @type {HTMLElement} */ (document.getElementById('preview-grid')));
+const fileInput = /** @type {HTMLInputElement} */ (document.getElementById('f-file'));
+
+/** @type {import('./ui/image.js').LocalImage | null} */
+let localImage = null;
+
+const updateImageInfo = createImageInfo(/** @type {HTMLElement} */ (document.getElementById('image-info')), {
+  onRemove: () => {
+    localImage = null;
+    fileInput.value = '';
+    update();
+    fileInput.focus();
+  },
+});
 
 const EXAMPLE = {
   ...emptyState(),
@@ -38,6 +52,7 @@ const announce = debounce((/** @type {string} */ message) => {
  */
 function previewModel(state) {
   const url = parseUrl(state.url);
+  const remote = isAbsoluteHttpUrl(state.image) ? state.image.trim() : null;
 
   return {
     title: normalizeSpace(state.title),
@@ -46,7 +61,8 @@ function previewModel(state) {
     host: url.valid ? url.host : '',
     href: url.valid ? url.href : '',
     breadcrumb: url.valid ? breadcrumb(url) : '',
-    imageSrc: isAbsoluteHttpUrl(state.image) ? state.image.trim() : null,
+    // A typed URL wins over a picked file, matching what the tags will say.
+    imageSrc: remote ?? localImage?.dataUrl ?? null,
     imageAlt: normalizeSpace(state.imageAlt),
   };
 }
@@ -55,8 +71,14 @@ function update() {
   const state = readForm(form);
   const titleSummary = updateMeter(titleMeter, 'title', state.title);
   const descriptionSummary = updateMeter(descriptionMeter, 'description', state.description);
-  renderIssues(issues, state, false);
-  updatePreviews(previewModel(state));
+  renderIssues(issues, state, localImage !== null);
+
+  const model = previewModel(state);
+  updatePreviews(model);
+
+  const isLocal = model.imageSrc !== null && model.imageSrc === localImage?.dataUrl;
+  const source = isLocal ? `From your device: ${localImage?.name}` : parseUrl(state.image).host || state.image;
+  updateImageInfo(model.imageSrc, source, isLocal);
 
   const active = document.activeElement?.id;
   if (active === 'f-title') announce(titleSummary);
@@ -72,8 +94,15 @@ document.getElementById('load-example')?.addEventListener('click', () => {
   update();
 });
 
+bindFilePicker(fileInput, (image) => {
+  localImage = image;
+  update();
+});
+
 document.getElementById('clear-all')?.addEventListener('click', () => {
   writeForm(form, emptyState());
+  localImage = null;
+  fileInput.value = '';
   update();
   document.getElementById('f-title')?.focus();
 });

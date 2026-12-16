@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { GUIDELINES, rate } from '../js/lib/guidelines.js';
+import { assessImage, GUIDELINES, IMAGE_GUIDELINE, rate } from '../js/lib/guidelines.js';
 
 test('guideline values', () => {
   assert.deepEqual(
@@ -43,4 +43,21 @@ test('description ratings', () => {
   assert.equal(rate('description', 120, 700).chars, 'short');
   assert.equal(rate('description', 50, 300).message.startsWith('Quite short'), true);
   assert.equal(rate('description', 170, 960).pixels, 'long');
+});
+
+test('assessImage accepts the recommended size', () => {
+  assert.deepEqual(assessImage(1200, 630), { ratio: 1200 / 630, label: '1200 × 630 px, 1.90:1', notes: [], tone: 'good' });
+  assert.equal(IMAGE_GUIDELINE.ratio, 1.91);
+});
+
+test('assessImage flags small and oddly shaped images', () => {
+  const small = assessImage(400, 210);
+  assert.equal(small.tone, 'warn');
+  assert.match(small.notes[0], /Smaller than 600 × 315 px/);
+
+  const square = assessImage(1080, 1080);
+  assert.equal(square.notes.length, 1);
+  assert.match(square.notes[0], /will crop it/);
+
+  assert.equal(assessImage(0, 0).label, 'Unknown size');
 });
