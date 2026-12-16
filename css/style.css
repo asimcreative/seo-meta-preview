@@ -1613,3 +1613,9 @@ fieldset {
   color: var(--wa-meta);
   font-size: 11px;
 }
+
+/* Wrap long tags so the whole snippet is readable without sideways scrolling. */
+.code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
