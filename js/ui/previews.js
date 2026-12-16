@@ -75,7 +75,7 @@ function setText(node, value, placeholder) {
  * @returns {(model: PreviewModel) => void}
  */
 export function createPreviews(grid) {
-  const updaters = [googleDesktop(grid), googleMobile(grid), facebook(grid), linkedIn(grid), xCard(grid)];
+  const updaters = [googleDesktop(grid), googleMobile(grid), facebook(grid), linkedIn(grid), xCard(grid), whatsApp(grid)];
 
   return (model) => {
     for (const update of updaters) update(model);
@@ -323,3 +323,35 @@ function xCard(grid) {
   };
 }
 
+/** @param {HTMLElement} grid */
+function whatsApp(grid) {
+  const image = imageBox('ratio-191');
+  const title = el('span', { class: 'wa-title' });
+  const description = el('span', { class: 'wa-desc' });
+  const domain = el('span', { class: 'wa-domain' });
+  const link = el('span', { class: 'wa-link' });
+  const time = el('span', { class: 'wa-time', 'aria-hidden': 'true' });
+
+  const bubble = el(
+    'div',
+    { class: 'wa-bubble' },
+    el('div', { class: 'wa-card' }, image.node, el('div', { class: 'wa-meta' }, title, description, domain)),
+    el('p', { class: 'wa-message' }, link, time),
+  );
+
+  grid.append(frame('WhatsApp', 'Chat message', 'preview-wa', el('div', { class: 'wa-chat' }, bubble)));
+
+  /** @param {PreviewModel} model */
+  return (model) => {
+    image.update(model.imageSrc, model.imageAlt);
+    image.node.hidden = !model.imageSrc;
+    setText(title, model.title, PLACEHOLDER.title);
+    description.textContent = model.description;
+    description.hidden = !model.description;
+    domain.textContent = model.host || PLACEHOLDER.host;
+    link.textContent = model.href || `https://${PLACEHOLDER.host}`;
+
+    const now = new Date();
+    time.textContent = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')} ✓✓`;
+  };
+}

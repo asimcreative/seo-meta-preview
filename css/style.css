@@ -1534,15 +1534,6 @@ fieldset {
   flex: 1;
 }
 
-.preview {
-  display: flex;
-  flex-direction: column;
-}
-
-.preview > :last-child {
-  flex: 1;
-}
-
 /* WhatsApp */
 
 .wa-chat {
