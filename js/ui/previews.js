@@ -75,7 +75,7 @@ function setText(node, value, placeholder) {
  * @returns {(model: PreviewModel) => void}
  */
 export function createPreviews(grid) {
-  const updaters = [googleDesktop(grid), googleMobile(grid)];
+  const updaters = [googleDesktop(grid), googleMobile(grid), facebook(grid), linkedIn(grid), xCard(grid)];
 
   return (model) => {
     for (const update of updaters) update(model);
@@ -189,3 +189,137 @@ function googleMobile(grid) {
     setFlags(flags, { title: Boolean(model.title) && t.truncated, description: Boolean(model.description) && d.truncated });
   };
 }
+
+/**
+ * An image area with a fixed aspect ratio, cropped like the platforms do.
+ * Shows a placeholder when there is no image or it fails to load.
+ *
+ * @param {string} ratioClass  CSS class that sets the aspect ratio
+ */
+function imageBox(ratioClass) {
+  const img = /** @type {HTMLImageElement} */ (el('img', { alt: '', referrerpolicy: 'no-referrer', decoding: 'async' }));
+  const label = el('span', { text: 'No image' });
+  const fallback = el('span', { class: 'img-fallback' }, icon('image'), label);
+  const node = el('div', { class: `img-box ${ratioClass}`, 'data-state': 'none' }, img, fallback);
+
+  img.addEventListener('load', () => {
+    node.dataset.state = 'ok';
+  });
+  img.addEventListener('error', () => {
+    if (!img.getAttribute('src')) return;
+    node.dataset.state = 'error';
+    label.textContent = 'Image could not be loaded';
+  });
+
+  /**
+   * @param {string | null} src
+   * @param {string} alt
+   */
+  const update = (src, alt) => {
+    img.alt = alt;
+
+    if (!src) {
+      node.dataset.state = 'none';
+      label.textContent = 'No image';
+      img.removeAttribute('src');
+      return;
+    }
+
+    if (img.getAttribute('src') !== src) {
+      node.dataset.state = 'loading';
+      label.textContent = 'Loading image';
+      img.src = src;
+    }
+  };
+
+  return { node, update };
+}
+
+/** @param {HTMLElement} grid */
+function facebook(grid) {
+  const image = imageBox('ratio-191');
+  const domain = el('span', { class: 'fb-domain' });
+  const title = el('span', { class: 'fb-title' });
+  const description = el('span', { class: 'fb-desc' });
+
+  grid.append(
+    frame(
+      'Facebook',
+      'Link post',
+      'preview-fb',
+      el('div', { class: 'social-body' }, el('div', { class: 'fb-card' }, image.node, el('div', { class: 'fb-meta' }, domain, title, description))),
+    ),
+  );
+
+  /** @param {PreviewModel} model */
+  return (model) => {
+    image.update(model.imageSrc, model.imageAlt);
+    domain.textContent = (model.host || PLACEHOLDER.host).toUpperCase();
+    setText(title, model.title, PLACEHOLDER.title);
+    description.textContent = model.description;
+    description.hidden = !model.description;
+  };
+}
+
+/** @param {HTMLElement} grid */
+function linkedIn(grid) {
+  const image = imageBox('ratio-191');
+  const title = el('span', { class: 'li-title' });
+  const domain = el('span', { class: 'li-domain' });
+
+  grid.append(
+    frame(
+      'LinkedIn',
+      'Post',
+      'preview-li',
+      el('div', { class: 'social-body' }, el('div', { class: 'li-card' }, image.node, el('div', { class: 'li-meta' }, title, domain))),
+    ),
+  );
+
+  /** @param {PreviewModel} model */
+  return (model) => {
+    image.update(model.imageSrc, model.imageAlt);
+    setText(title, model.title, PLACEHOLDER.title);
+    domain.textContent = model.host || PLACEHOLDER.host;
+  };
+}
+
+/** @param {HTMLElement} grid */
+function xCard(grid) {
+  const image = imageBox('ratio-2');
+  const overlay = el('span', { class: 'x-overlay' });
+  const large = el('div', { class: 'x-large' }, image.node, overlay);
+
+  const thumb = el('div', { class: 'x-thumb', 'aria-hidden': 'true' }, icon('image'));
+  const sDomain = el('span', { class: 'x-meta' });
+  const sTitle = el('span', { class: 'x-title' });
+  const sDesc = el('span', { class: 'x-desc' });
+  const summary = el('div', { class: 'x-summary' }, thumb, el('div', { class: 'x-summary-text' }, sDomain, sTitle, sDesc));
+
+  const from = el('p', { class: 'x-from' });
+  const card = el('div', { class: 'x-card' }, large, summary);
+  const variant = el('span', { text: '' });
+  const figure = frame('X', '', 'preview-x', el('div', { class: 'social-body x-body' }, card, from));
+  figure.querySelector('.preview-label')?.append(variant);
+  grid.append(figure);
+
+  /** @param {PreviewModel} model */
+  return (model) => {
+    const host = model.host || PLACEHOLDER.host;
+    const hasImage = Boolean(model.imageSrc);
+
+    card.dataset.layout = hasImage ? 'large' : 'summary';
+    variant.textContent = hasImage ? 'summary_large_image card' : 'summary card (no image)';
+
+    image.update(model.imageSrc, model.imageAlt);
+    setText(overlay, model.title, PLACEHOLDER.title);
+
+    sDomain.textContent = host;
+    setText(sTitle, model.title, PLACEHOLDER.title);
+    sDesc.textContent = model.description;
+
+    from.textContent = `From ${host}`;
+    from.hidden = !hasImage;
+  };
+}
+

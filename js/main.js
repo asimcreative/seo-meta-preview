@@ -1,6 +1,6 @@
 import { normalizeSpace } from './lib/escape.js';
 import { emptyState } from './lib/state.js';
-import { breadcrumb, parseUrl } from './lib/url.js';
+import { breadcrumb, isAbsoluteHttpUrl, parseUrl } from './lib/url.js';
 import { debounce } from './ui/dom.js';
 import { readForm, renderIssues, updateMeter, writeForm } from './ui/editor.js';
 import { createPreviews } from './ui/previews.js';
@@ -21,6 +21,8 @@ const EXAMPLE = {
   description:
     'Fresh dum biryani and karahi, cooked to order and delivered hot across Karachi. Order online, pay cash on delivery and eat within 45 minutes.',
   url: 'https://www.example.com/menu/biryani',
+  // Served from this site, so the example works offline and on any host.
+  image: new URL('assets/example-card.png', location.href).href,
   imageAlt: 'A plate of chicken biryani with raita and salad',
   siteName: 'Karachi Biryani House',
   twitterSite: '@example',
@@ -44,7 +46,7 @@ function previewModel(state) {
     host: url.valid ? url.host : '',
     href: url.valid ? url.href : '',
     breadcrumb: url.valid ? breadcrumb(url) : '',
-    imageSrc: null,
+    imageSrc: isAbsoluteHttpUrl(state.image) ? state.image.trim() : null,
     imageAlt: normalizeSpace(state.imageAlt),
   };
 }
