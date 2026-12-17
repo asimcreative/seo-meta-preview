@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## 1.0.2 - 2026-12-17
+
+### Fixed
+
+- The preview cards and the FAQ no longer leave an empty slot in their last row. Both grids now pick 1, 2 or 3 columns with container queries, and the cards in a last row that is not full stretch to fill it (for the previews: Google mobile goes full width in the 2-column layout, and X and WhatsApp share the last row in the 3-column layout).
+
 ## 1.0.1 - 2026-12-16
 
 ### Security
