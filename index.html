@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SEO &amp; Social Preview: Google, Facebook, LinkedIn, X and WhatsApp link previews</title>
-  <meta name="description" content="Paste a title, description, URL and image to preview your page in Google results and on Facebook, LinkedIn, X and WhatsApp, then copy the meta tags. Runs entirely in your browser.">
+  <title>SEO Meta Tag Preview: Google SERP and Social Link Preview</title>
+  <meta name="description" content="Free SEO meta preview tool. See your title and description in Google results and your link on Facebook, LinkedIn, X and WhatsApp, then copy the meta tags.">
   <meta name="author" content="Muhammad Asim Saleem">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#030807" media="(prefers-color-scheme: dark)">
@@ -12,7 +12,7 @@
   <link rel="canonical" href="https://asimcreative.github.io/seo-meta-preview/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="SEO &amp; Social Preview">
-  <meta property="og:title" content="SEO &amp; Social Preview">
+  <meta property="og:title" content="SEO Meta Tag Preview: Google SERP and Social Link Preview">
   <meta property="og:description" content="Preview your page in Google results and on Facebook, LinkedIn, X and WhatsApp, then copy the meta tags. Runs entirely in your browser.">
   <meta property="og:url" content="https://asimcreative.github.io/seo-meta-preview/">
   <meta property="og:image" content="https://asimcreative.github.io/seo-meta-preview/assets/og-image.png">
@@ -20,6 +20,82 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="SEO and Social Preview: Google, Open Graph, X and WhatsApp link previews">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SEO Meta Tag Preview: Google SERP and Social Link Preview">
+  <meta name="twitter:description" content="Preview your page in Google results and on Facebook, LinkedIn, X and WhatsApp, then copy the meta tags. Runs in your browser.">
+  <meta name="twitter:image" content="https://asimcreative.github.io/seo-meta-preview/assets/og-image.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "SEO & Social Preview",
+    "alternateName": "SEO Meta Tag Preview",
+    "url": "https://asimcreative.github.io/seo-meta-preview/",
+    "description": "Free SEO meta tag preview tool. Type a title, meta description, URL and image to preview the page in Google desktop and mobile results and as Facebook, LinkedIn, X and WhatsApp link cards, with character and pixel counters, then copy the matching head tags. Runs entirely in the browser.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any (web browser)",
+    "browserRequirements": "Requires JavaScript",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": 0, "priceCurrency": "USD" },
+    "image": "https://asimcreative.github.io/seo-meta-preview/assets/og-image.png",
+    "screenshot": "https://asimcreative.github.io/seo-meta-preview/assets/screenshot.png",
+    "codeRepository": "https://github.com/asimcreative/seo-meta-preview",
+    "license": "https://opensource.org/licenses/MIT",
+    "author": {
+      "@type": "Person",
+      "name": "Muhammad Asim Saleem",
+      "url": "https://www.asimsaleem.dev",
+      "sameAs": ["https://github.com/asimcreative", "https://www.linkedin.com/in/asimcreative"]
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is this SEO preview tool free and private?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. It is free and open source, and nothing you type leaves the page: there is no server, no analytics and no cookies. The only network request it can make is loading the image URL you enter."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long should a meta title and description be?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A common guideline is about 50 to 60 characters (about 580 px) for the title and about 150 to 160 characters (about 920 px) for the description. The counters turn to a warning outside those ranges."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why is my title cut off in Google?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Search results cut titles and descriptions by pixel width, not character count, so wide letters run out of room sooner. This tool measures your text with your browser's fonts and shows where it would likely be cut."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What image size works for link previews?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The commonly recommended share image is 1200 × 630 px (1.91:1). The image report warns when an image is smaller than 600 × 315 px, because some platforms then show it as a small thumbnail."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does it read the tags from my live page?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. It never fetches the page at your URL; it previews what you type. Use it to draft and check tags, then copy the generated <head> snippet into your page."
+        }
+      }
+    ]
+  }
+  </script>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <script>
@@ -89,11 +165,8 @@
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
       <p class="eyebrow"><span class="dot" aria-hidden="true"></span> SEO &amp; Social Preview</p>
-      <h1 id="hero-title">See your link <span class="accent">before the world does</span></h1>
-      <p class="lede">
-        Type a title, description, URL and image to preview your page in Google results and on Facebook,
-        LinkedIn, X and WhatsApp. Then copy the matching <code>&lt;head&gt;</code> tags.
-      </p>
+      <h1 id="hero-title">SEO Meta Tag Preview <span class="accent">for Google and social links</span></h1>
+      <p class="lede">A free tool that shows how your page could look in Google search results and as a Facebook, LinkedIn, X and WhatsApp link preview. Type a title, description, URL and image, check the length counters, then copy the matching <code>&lt;head&gt;</code> tags.</p>
       <ul class="chips" aria-label="Highlights">
         <li><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> No data leaves your browser</li>
         <li><svg class="icon" aria-hidden="true"><use href="#i-wifi-off"/></svg> Works offline</li>
@@ -211,6 +284,42 @@
           <button class="btn btn-primary" type="button" id="copy-snippet"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy tags</button>
         </div>
         <pre class="code" id="snippet" tabindex="0" aria-label="Head tags to copy"><code></code></pre>
+      </div>
+    </section>
+
+    <section class="wrap info-section" aria-label="About and FAQ">
+      <div class="info-grid">
+        <div class="panel about" aria-labelledby="about-title">
+          <h2 id="about-title">About this tool</h2>
+          <p>SEO &amp; Social Preview is a free, open-source tool by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a> for web developers, SEOs and site owners who want to check a page's title, meta description and share image before publishing.</p>
+          <p>Previews are approximations drawn from what you type, and the length guidelines are common rules of thumb, not limits published by any search engine. The <a href="https://github.com/asimcreative/seo-meta-preview">source code is on GitHub</a> under the MIT License.</p>
+        </div>
+
+        <div class="panel faq" id="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">Frequently asked questions</h2>
+          <div class="faq-grid">
+            <div>
+              <h3>Is this SEO preview tool free and private?</h3>
+              <p>Yes. It is free and open source, and nothing you type leaves the page: there is no server, no analytics and no cookies. The only network request it can make is loading the image URL you enter.</p>
+            </div>
+            <div>
+              <h3>How long should a meta title and description be?</h3>
+              <p>A common guideline is about 50 to 60 characters (about 580 px) for the title and about 150 to 160 characters (about 920 px) for the description. The counters turn to a warning outside those ranges.</p>
+            </div>
+            <div>
+              <h3>Why is my title cut off in Google?</h3>
+              <p>Search results cut titles and descriptions by pixel width, not character count, so wide letters run out of room sooner. This tool measures your text with your browser&#39;s fonts and shows where it would likely be cut.</p>
+            </div>
+            <div>
+              <h3>What image size works for link previews?</h3>
+              <p>The commonly recommended share image is 1200 &times; 630 px (1.91:1). The image report warns when an image is smaller than 600 &times; 315 px, because some platforms then show it as a small thumbnail.</p>
+            </div>
+            <div>
+              <h3>Does it read the tags from my live page?</h3>
+              <p>No. It never fetches the page at your URL; it previews what you type. Use it to draft and check tags, then copy the generated <code>&lt;head&gt;</code> snippet into your page.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
