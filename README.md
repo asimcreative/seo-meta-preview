@@ -1,5 +1,6 @@
 # SEO & Social Preview
 
+[![CI](https://github.com/asimcreative/seo-meta-preview/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/seo-meta-preview/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-00a67d.svg?style=flat-square)](LICENSE)
 [![No build step](https://img.shields.io/badge/build-none-00dca0.svg?style=flat-square)](#run-it-locally)
 [![Dependencies: none](https://img.shields.io/badge/dependencies-none-00a67d.svg?style=flat-square)](package.json)
