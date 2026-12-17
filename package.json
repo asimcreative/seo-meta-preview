@@ -1,6 +1,6 @@
 {
   "name": "seo-meta-preview",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Preview how a page looks in Google results and on Facebook, LinkedIn, X and WhatsApp, and copy the matching meta tags. Runs entirely in the browser.",
   "type": "module",
   "private": true,

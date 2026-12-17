@@ -1117,10 +1117,46 @@ fieldset {
   --ph: #e4e8e7;
 }
 
+/*
+ * Column count follows the width of the previews column (container query),
+ * and the cards are placed so the last row never has an empty slot:
+ * 1 column below 816px, 2 columns (Google mobile full width) below 1232px,
+ * then 3 columns with X and WhatsApp sharing the last row half and half.
+ */
+.previews {
+  container-type: inline-size;
+}
+
 .preview-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
+}
+
+@container (min-width: 816px) {
+  .preview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .preview-grid > .preview-google-mobile {
+    grid-column: 1 / -1;
+  }
+}
+
+@container (min-width: 1232px) {
+  .preview-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .preview-grid > .preview,
+  .preview-grid > .preview-google-mobile {
+    grid-column: span 2;
+  }
+
+  .preview-grid > .preview-x,
+  .preview-grid > .preview-wa {
+    grid-column: span 3;
+  }
 }
 
 .preview {
@@ -1133,7 +1169,7 @@ fieldset {
   box-shadow: var(--shadow);
 }
 
-.preview-wide {
+.preview-grid > .preview-wide {
   grid-column: 1 / -1;
 }
 
@@ -1643,10 +1679,47 @@ fieldset {
   margin-top: 10px;
 }
 
+/*
+ * 1, 2 or 3 columns by the width of the FAQ panel. When the last row is not
+ * full, its questions stretch to fill it, so there is no empty slot.
+ */
+.faq {
+  container-type: inline-size;
+}
+
 .faq-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 18px 28px;
+}
+
+@container (min-width: 628px) {
+  .faq-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .faq-grid > :nth-child(2n + 1):last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@container (min-width: 956px) {
+  .faq-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .faq-grid > * {
+    grid-column: span 2;
+  }
+
+  .faq-grid > :nth-child(3n + 1):nth-last-child(2),
+  .faq-grid > :nth-child(3n + 1):nth-last-child(2) + * {
+    grid-column: span 3;
+  }
+
+  .faq-grid > :nth-child(3n + 1):last-child {
+    grid-column: 1 / -1;
+  }
 }
 
 .faq h3 {
