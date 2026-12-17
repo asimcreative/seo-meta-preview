@@ -1,13 +1,12 @@
-# SEO & Social Preview
+# SEO & Social Preview: free SEO meta tag preview for Google and social link cards
 
-[![CI](https://github.com/asimcreative/seo-meta-preview/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/seo-meta-preview/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-00a67d.svg?style=flat-square)](LICENSE)
-[![No build step](https://img.shields.io/badge/build-none-00dca0.svg?style=flat-square)](#run-it-locally)
-[![Dependencies: none](https://img.shields.io/badge/dependencies-none-00a67d.svg?style=flat-square)](package.json)
+SEO & Social Preview is a free, open-source SEO meta tag preview tool for web developers, SEOs and site owners that shows how a page could look in Google search results and as a Facebook, LinkedIn, X and WhatsApp link preview, then gives you the matching `<head>` tags. It is built by [Muhammad Asim Saleem](https://www.asimsaleem.dev) and runs entirely in your browser.
 
-**See your link before the world does.** Type a title, meta description, URL and image, and see how the page could look in Google results and on Facebook, LinkedIn, X and WhatsApp. Then copy the matching `<head>` tags.
+**Live tool:** https://asimcreative.github.io/seo-meta-preview/ · **Run locally:** `git clone https://github.com/asimcreative/seo-meta-preview.git && cd seo-meta-preview && npx serve .`
 
-**Live demo:** https://asimcreative.github.io/seo-meta-preview/
+[![CI](https://github.com/asimcreative/seo-meta-preview/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/seo-meta-preview/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-00a67d.svg?style=flat-square)](LICENSE) [![No build step](https://img.shields.io/badge/build-none-00dca0.svg?style=flat-square)](#run-it-locally) [![Dependencies: none](https://img.shields.io/badge/dependencies-none-00a67d.svg?style=flat-square)](package.json)
+
+**See your link before the world does.** Type a title, meta description, URL and image, check the character and pixel counters, and see the Google and social previews update as you type.
 
 ![Google desktop and mobile results, Facebook, LinkedIn and X cards for a sample page](assets/screenshot.png)
 
@@ -81,6 +80,32 @@ https://asimcreative.github.io/seo-meta-preview/#t=My%20page&d=A%20short%20descr
 ```
 
 Browsers do not send the `#` part to the server, so the values stay in the link itself. Values read from a link are limited to 2,000 characters each.
+
+## FAQ
+
+### Is this SEO preview tool free?
+
+Yes. It is free and open source under the MIT License, with no sign-up and no ads.
+
+### Is anything I type sent to a server?
+
+No. There is no server, no analytics and no cookies, and the tool never fetches the page at your URL. The one request it can make is loading the image URL you type; an image picked from your device is read locally.
+
+### How long should a meta title and description be?
+
+A common guideline is about 50 to 60 characters (about 580 px) for the title and about 150 to 160 characters (about 920 px) for the description. These are rules of thumb, not limits published by any search engine (see [How the estimates work](#how-the-estimates-work)).
+
+### Why is my title cut off in Google?
+
+Search results cut titles and descriptions by pixel width, not character count. The tool measures your text with the canvas `measureText()` API in your browser's fonts and shows where it would likely be cut, on desktop and mobile.
+
+### What size should my Open Graph image be?
+
+The commonly recommended share image is 1200 × 630 px (1.91:1). The image report warns when an image is smaller than 600 × 315 px, because some platforms then show it as a small thumbnail.
+
+### Are the previews exactly what each platform shows?
+
+No. They are approximations of each site's layout at the time of writing; platforms change their designs and crop images differently on different screens.
 
 ## Run it locally
 
