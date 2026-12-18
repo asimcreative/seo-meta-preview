@@ -26,6 +26,17 @@ test('keeps ports and decodes path segments', () => {
   assert.deepEqual(info.path, ['café', 'men%FCu']);
 });
 
+test('a host with a port but no scheme gets https', () => {
+  const info = parseUrl('example.com:8080/blog');
+  assert.equal(info.valid, true);
+  assert.equal(info.assumedScheme, true);
+  assert.equal(info.href, 'https://example.com:8080/blog');
+  assert.equal(info.host, 'example.com:8080');
+  assert.deepEqual(info.path, ['blog']);
+  assert.equal(parseUrl('localhost:3000').href, 'https://localhost:3000/');
+  assert.equal(parseUrl('www.example.com:443?q=1').valid, true);
+});
+
 test('rejects non-web and malformed URLs', () => {
   assert.equal(parseUrl('').empty, true);
   assert.equal(parseUrl('').valid, false);

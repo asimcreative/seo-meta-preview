@@ -27,7 +27,10 @@ export function parseUrl(input) {
   if (info.empty) return info;
 
   let text = raw;
-  if (!/^[a-z][a-z\d+.-]*:/i.test(text)) {
+  // "example.com:8080/blog" and "localhost:3000" look like a scheme followed
+  // by a colon, but a port number after the colon means no scheme was typed.
+  const hostWithPort = /^[^\s/?#:]+:\d+(?:[/?#]|$)/.test(text);
+  if (hostWithPort || !/^[a-z][a-z\d+.-]*:/i.test(text)) {
     text = `https://${text.replace(/^\/\//, '')}`;
     info.assumedScheme = true;
   }
