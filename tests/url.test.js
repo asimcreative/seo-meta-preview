@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { breadcrumb, isAbsoluteHttpUrl, parseUrl } from '../js/lib/url.js';
+import { breadcrumb, isAbsoluteHttpUrl, nonCanonicalParts, parseUrl } from '../js/lib/url.js';
 
 test('parses absolute URLs and strips www from the host', () => {
   const info = parseUrl('https://www.example.com/blog/my-first-post?ref=x#top');
@@ -60,4 +60,16 @@ test('isAbsoluteHttpUrl requires an explicit scheme', () => {
   assert.equal(isAbsoluteHttpUrl('/images/a.jpg'), false);
   assert.equal(isAbsoluteHttpUrl('data:image/png;base64,AAAA'), false);
   assert.equal(isAbsoluteHttpUrl(''), false);
+});
+
+test('nonCanonicalParts lists tracking parameters and the fragment', () => {
+  assert.deepEqual(nonCanonicalParts('https://example.com/shoes?color=red&page=2'), []);
+  assert.deepEqual(nonCanonicalParts('https://example.com/?utm_source=x&utm_medium=social&color=red&fbclid=abc'), [
+    'utm_source',
+    'utm_medium',
+    'fbclid',
+  ]);
+  assert.deepEqual(nonCanonicalParts('https://example.com/docs#install'), ['#install']);
+  assert.deepEqual(nonCanonicalParts('https://example.com/docs#'), []);
+  assert.deepEqual(nonCanonicalParts('not a url'), []);
 });

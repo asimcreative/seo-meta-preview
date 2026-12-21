@@ -1,5 +1,5 @@
 import { escapeAttr, escapeText, normalizeSpace } from './escape.js';
-import { isAbsoluteHttpUrl, parseUrl, unsafeScheme } from './url.js';
+import { isAbsoluteHttpUrl, nonCanonicalParts, parseUrl, unsafeScheme } from './url.js';
 
 /**
  * @typedef {object} MetaState
@@ -150,6 +150,15 @@ export function auditMeta(state, { hasLocalImage = false } = {}) {
     issues.push({ level: 'info', field: 'url', message: `No scheme was typed, so ${urlInfo.href} is used.` });
   } else if (urlInfo.protocol === 'http:') {
     issues.push({ level: 'warning', field: 'url', message: 'The URL uses http. Use https if the site supports it.' });
+  }
+
+  const extras = urlInfo.valid ? nonCanonicalParts(urlInfo.href) : [];
+  if (extras.length) {
+    issues.push({
+      level: 'warning',
+      field: 'url',
+      message: `The URL contains ${extras.join(', ')}. Leave tracking parameters and #fragments out, so the canonical link and og:url name the page itself.`,
+    });
   }
 
   if (image) {

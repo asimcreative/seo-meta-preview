@@ -9,6 +9,10 @@ All notable changes to this project are documented here. The format follows [Kee
 - A page URL typed with a port but no scheme, such as `example.com:8080/blog` or `localhost:3000`, is now read as an https URL instead of being rejected as invalid.
 - An X handle pasted as a profile address without the scheme (`x.com/name`, as browsers show it) or from the mobile site (`mobile.twitter.com/name`) was rejected as invalid and left out of the snippet.
 
+### Added
+
+- A warning when the page URL has tracking parameters (`utm_*`, `gclid`, `fbclid`, `msclkid` and similar) or a `#fragment`. Such an address is easy to paste from an ad or a shared link and would end up in the canonical link and `og:url`.
+
 ## 1.0.2 - 2026-12-17
 
 ### Fixed

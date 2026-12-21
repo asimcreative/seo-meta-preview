@@ -108,6 +108,8 @@ test('auditMeta flags missing and malformed values', () => {
   assert.deepEqual(fields({ ...FULL, url: 'not a url' }), ['error:url']);
   assert.deepEqual(fields({ ...FULL, url: 'example.com' }), ['info:url']);
   assert.deepEqual(fields({ ...FULL, url: 'http://example.com' }), ['warning:url']);
+  assert.deepEqual(fields({ ...FULL, url: 'https://example.com/?utm_source=x&page=2' }), ['warning:url']);
+  assert.deepEqual(fields({ ...FULL, url: 'https://example.com/?page=2' }), []);
   assert.deepEqual(fields({ ...FULL, image: '/og.jpg' }), ['error:image']);
   assert.deepEqual(fields({ ...FULL, image: 'http://example.com/og.jpg' }), ['warning:image']);
   assert.deepEqual(fields({ ...FULL, imageAlt: '' }), ['info:imageAlt']);
