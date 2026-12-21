@@ -106,6 +106,30 @@ export function isAbsoluteHttpUrl(input) {
   }
 }
 
+/** Parameters that only say where a visitor came from. */
+const TRACKING_PARAMS = /^(utm_[a-z_]+|gclid|gbraid|wbraid|dclid|fbclid|msclkid|ttclid|twclid|igshid|yclid|mc_cid|mc_eid)$/i;
+
+/**
+ * Lists the parts of a page URL that do not belong in a canonical link or
+ * og:url: tracking parameters (usually left over from a copied ad or share
+ * link) and the #fragment.
+ *
+ * @param {string} href  Absolute URL
+ * @returns {string[]} For example ["utm_source", "#pricing"]
+ */
+export function nonCanonicalParts(href) {
+  let url;
+  try {
+    url = new URL(href);
+  } catch {
+    return [];
+  }
+
+  const names = [...new Set(url.searchParams.keys())].filter((name) => TRACKING_PARAMS.test(name));
+  const fragment = url.hash.length > 40 ? `${url.hash.slice(0, 39)}…` : url.hash;
+  return fragment ? [...names, fragment] : names;
+}
+
 /** Schemes that run code or embed a document instead of pointing at a page. */
 const UNSAFE_SCHEMES = /^(javascript|data):/i;
 
