@@ -7,6 +7,7 @@ All notable changes to this project are documented here. The format follows [Kee
 ### Fixed
 
 - A page URL typed with a port but no scheme, such as `example.com:8080/blog` or `localhost:3000`, is now read as an https URL instead of being rejected as invalid.
+- An X handle pasted as a profile address without the scheme (`x.com/name`, as browsers show it) or from the mobile site (`mobile.twitter.com/name`) was rejected as invalid and left out of the snippet.
 
 ## 1.0.2 - 2026-12-17
 

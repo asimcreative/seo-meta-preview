@@ -68,7 +68,7 @@ For a filled-in form the snippet looks like this:
 - `&`, `<`, `>`, `"` and `'` are escaped, so text such as `Tips & "Tricks"` cannot break the markup.
 - Whitespace and line breaks inside values are collapsed to single spaces.
 - A URL typed without a scheme (`example.com/page`) is written as `https://example.com/page`.
-- An X handle can be typed as `name`, `@name` or `https://x.com/name`.
+- An X handle can be typed as `name`, `@name`, `x.com/name` or `https://x.com/name`.
 - If you only picked a local image, the snippet contains a reminder comment instead of a data URL, because `og:image` must be a public absolute URL.
 
 ## Shareable links
