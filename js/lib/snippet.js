@@ -14,8 +14,8 @@ import { isAbsoluteHttpUrl, parseUrl, unsafeScheme } from './url.js';
  */
 
 /**
- * Normalises an X handle: "asim", "@asim" and "https://x.com/asim" all
- * become "@asim". Returns "" when the value is not a valid handle
+ * Normalises an X handle: "asim", "@asim", "https://x.com/asim" and
+ * "x.com/asim" (as browsers show the address) all become "@asim". Returns "" when the value is not a valid handle
  * (1 to 15 letters, digits or underscores).
  *
  * @param {unknown} value
@@ -24,7 +24,7 @@ import { isAbsoluteHttpUrl, parseUrl, unsafeScheme } from './url.js';
 export function normalizeHandle(value) {
   const text = String(value ?? '')
     .trim()
-    .replace(/^https?:\/\/(?:www\.)?(?:twitter|x)\.com\//i, '')
+    .replace(/^(?:https?:\/\/)?(?:(?:www|mobile|m)\.)?(?:twitter|x)\.com\//i, '')
     .replace(/^@/, '')
     .replace(/[/?#].*$/, '');
 

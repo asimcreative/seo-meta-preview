@@ -87,6 +87,11 @@ test('normalizeHandle', () => {
   assert.equal(normalizeHandle('@asim_c'), '@asim_c');
   assert.equal(normalizeHandle('https://x.com/asim'), '@asim');
   assert.equal(normalizeHandle('https://twitter.com/asim?lang=en'), '@asim');
+  assert.equal(normalizeHandle('x.com/asim'), '@asim');
+  assert.equal(normalizeHandle('www.twitter.com/asim/'), '@asim');
+  assert.equal(normalizeHandle('https://mobile.twitter.com/asim/status/1'), '@asim');
+  assert.equal(normalizeHandle('x.com'), '');
+  assert.equal(normalizeHandle('example.com/asim'), '');
   assert.equal(normalizeHandle('this_handle_is_too_long'), '');
   assert.equal(normalizeHandle('bad-handle'), '');
   assert.equal(normalizeHandle(''), '');
